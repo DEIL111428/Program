@@ -1,5 +1,7 @@
 # Лабораторная работа № 2. Подготовка пакета Python к публикации в TestPyPI
 
+**Опубликованный пакет** — [fiv-openweather 0.1.0 на TestPyPI](https://test.pypi.org/project/fiv-openweather/0.1.0/).
+
 ## Формулировка задания
 
 Изучить устройство пакетов PyPI, подготовить клиент погодного API, собрать дистрибутивы и опубликовать их в TestPyPI. В описании пакета указать ссылку на исходный код в GitHub.
@@ -121,20 +123,37 @@ uv build
 python publish_testpypi.py
 ```
 
-После успешной загрузки скрипт выводит адрес релиза. Для проверки установки из тестового индекса в новом окружении выполнить
+## Проверка опубликованной версии
+
+15 декабря 2026 года опубликовал [версию 0.1.0](https://test.pypi.org/project/fiv-openweather/0.1.0/). Проверил ссылку на GitHub в описании и поле Repository в [метаданных релиза](https://test.pypi.org/pypi/fiv-openweather/0.1.0/json). Обе ссылки ведут в каталог ЛР 2. Контрольные суммы SHA-256 опубликованных wheel и исходного архива совпали с локальными.
+
+В отдельном окружении Python 3.14.0 установил зависимости из основного индекса, а сам пакет скачал из TestPyPI без использования кэша.
 
 ```powershell
-python -m venv .venv-check
+uv venv --python 3.14 .venv-check
 $py = ".\.venv-check\Scripts\python.exe"
-& $py -m pip install "requests>=2.32,<3"
-& $py -m pip install --no-deps --index-url https://test.pypi.org/simple/ fiv-openweather==0.1.0
+uv pip install --python $py "requests>=2.32,<3"
+uv pip install --python $py --no-cache --no-deps --index-url https://test.pypi.org/simple/ fiv-openweather==0.1.0
 & $py -m fiv_openweather --version
 & $py -m unittest discover -s tests
+uv pip check --python $py
+```
+
+Фрагмент вывода после установки
+
+```text
+0.1.0
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.058s
+
+OK
+All installed packages are compatible
 ```
 
 ## Вывод
 
-Собрал библиотеку и консольное приложение из одного проекта. Проверил установку wheel на четырёх версиях Python и обработку ошибок API на тестовых данных. Для подтверждения публикации остаётся загрузить релиз в TestPyPI и проверить установку из индекса.
+Собрал библиотеку и консольное приложение из одного проекта. Проверил установку wheel на четырёх версиях Python. После установки из TestPyPI консольная команда показала версию 0.1.0, все 11 тестов прошли. Ответы OpenWeather в тестах подменялись, поэтому ключ сервиса не требовался.
 
 ## Информация о студенте
 
