@@ -1,0 +1,35 @@
+[build-system]
+requires = ["uv_build>=0.11.3,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "fiv-openweather"
+version = "0.1.0"
+description = "Клиент OpenWeather для получения текущей погоды по названию города"
+authors = [{name = "Федор Иванов"}]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.32,<3"]
+keywords = ["openweather", "weather", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: Russian",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/DEIL111428/Program/tree/main/3%20%D0%9A%D1%83%D1%80%D1%81/%D0%A1%D0%B5%D0%BC%201/%D0%9B%D0%A0-Python/%D0%9B%D0%A0%202"
+Issues = "https://github.com/DEIL111428/Program/issues"
+
+[project.scripts]
+fiv-weather = "fiv_openweather.cli:main"
+
+[tool.uv.build-backend]
+source-include = ["tests/**"]
